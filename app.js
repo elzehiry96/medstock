@@ -20,8 +20,13 @@ const fmtDate = (iso) => (iso
     ? `${AR_DAYS[parseISO(iso).getDay()]} ${arNum(parseISO(iso).getDate())} ${AR_MONTHS[parseISO(iso).getMonth()]}`
     : 'من غير تاريخ');
 const shortDate = (iso) => (iso ? `${arNum(parseISO(iso).getDate())} ${AR_MONTHS[parseISO(iso).getMonth()]}` : '');
-const money = (n) => `${Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${CUR}`;
-const qty = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const signed = (n) => {
+    const value = Number(n || 0);
+    const text = Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    return value < 0 ? `\u2212${text}` : text;
+};
+const money = (n) => `${signed(n)} ${CUR}`;
+const qty = (n) => signed(n);
 const monthStartISO = () => {
     const now = new Date();
     return isoOf(new Date(now.getFullYear(), now.getMonth(), 1));
@@ -445,7 +450,8 @@ function productCard(product) {
     const inside = inQty(product.id);
     const outside = outQty(product.id);
     const badges = [];
-    if (remaining < 0) badges.push('<span class="sa-badge is-unpaid">الرصيد بالسالب</span>');
+    if (!inside && !outside) badges.push('<span class="sa-badge is-unpaid">لسه مفيش وارد</span>');
+    else if (remaining < 0) badges.push('<span class="sa-badge is-unpaid">الرصيد بالسالب</span>');
     else if (remaining === 0) badges.push('<span class="sa-badge is-unpaid">خلص</span>');
     else badges.push(`<span class="sa-badge is-paid">${qty(remaining)} متاح</span>`);
     if (!product.price) badges.push('<span class="sa-badge is-unpaid">من غير سعر بيع</span>');
