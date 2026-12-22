@@ -630,3 +630,17 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .sa-install { margin: 0 0 14px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--ma-line, #e7ded6); background: var(--ma-surface, #fffdfa); box-shadow: var(--ma-shadow-soft, 0 6px 18px rgba(77, 53, 51, 0.08)); }
 .sa-install-note { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: #6b5c58; }
 .sa-install-btn { width: 100%; }
+
+/* ================================================================== */
+/* MedStock HUB: one colour per tab                                    */
+/* ================================================================== */
+.sa-tab[data-id="stock"]   { --tab-color: #6BA091; --tab-wash: #E7F1EC; }
+.sa-tab[data-id="out"]     { --tab-color: #BE8A4B; --tab-wash: #FBF0DE; }
+.sa-tab[data-id="doctors"] { --tab-color: #4D3533; --tab-wash: #F1E7E1; }
+.sa-tab[data-id="move"]    { --tab-color: #5C76AD; --tab-wash: #E9EDF8; }
+.sa-tab[data-id="totals"]  { --tab-color: #6E7C63; --tab-wash: #EFF1E9; }
+
+/* A fact row inside a movement card reads as a line, not a table cell */
+.sa-card .sa-fact { padding: 10px 0; }
+.sa-card .sa-facts { border: 0; box-shadow: none; }
+.sa-amount.is-due { color: var(--ma-ink); }
